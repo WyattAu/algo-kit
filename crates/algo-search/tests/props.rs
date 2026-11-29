@@ -7,8 +7,12 @@
 #![allow(clippy::cast_precision_loss, clippy::cast_sign_loss)]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
-use algo_search::oracle::{naive_exact_search, naive_lower_bound, naive_upper_bound};
-use algo_search::{exponential_search, lower_bound, upper_bound};
+use std::sync::Mutex;
+
+use algo_search::oracle::{
+    naive_exact_search, naive_lower_bound, naive_partition_point, naive_upper_bound,
+};
+use algo_search::{exponential_search, lower_bound, partition_point, upper_bound};
 use proptest::prelude::*;
 
 /// Finite floats sorted in the test after generation; targets below keep
@@ -119,4 +123,58 @@ fn nan_target_sentinels() {
     assert_eq!(lower_bound(&xs, f64::NAN), 0);
     assert_eq!(upper_bound(&xs, f64::NAN), 0);
     assert_eq!(exponential_search(&xs, f64::NAN), None);
+}
+
+/// `partition_point` over a virtual view agrees with the oracle linear scan
+/// and with `slice::partition_point` on the materialized form. Predicate
+/// polarity follows std: `true` answers form a prefix; the result is the
+/// count of `true` answers.
+#[test]
+fn partition_point_matches_oracle_and_std() {
+    fn exec(len: usize, boundary: usize) {
+        // monotone predicate: `true` below `boundary`, `false` at and above
+        let pred = |i: usize| i < boundary;
+        let got = partition_point(len, pred);
+        let oracle = naive_partition_point(len, |i| i < boundary);
+        assert_eq!(got, oracle, "len {len} boundary {boundary}");
+        // the materialized form must agree (std is the spec here)
+        let fake: Vec<bool> = (0..len).map(|i| i < boundary).collect();
+        assert_eq!(
+            got,
+            fake.partition_point(|&b| b),
+            "std len {len} boundary {boundary}"
+        );
+    }
+    // every boundary position at several sizes, plus the degenerate shapes
+    for len in [0usize, 1, 2, 3, 7, 8, 31, 32, 63, 64, 100, 129] {
+        for boundary in 0..=len {
+            exec(len, boundary);
+        }
+    }
+}
+
+/// The probe never leaves `0..len`: a counting predicate catches any
+/// out-of-range call (the accessor contract behind segment-buffer use).
+#[test]
+fn partition_point_probe_indices_stay_in_range() {
+    for len in [1usize, 2, 5, 64, 1000] {
+        let boundary = len / 2;
+        let calls: Mutex<Vec<usize>> = Mutex::new(Vec::new());
+        let got = partition_point(len, |i| {
+            calls.lock().expect("no poison").push(i);
+            i < boundary
+        });
+        assert_eq!(got, boundary);
+        let calls = calls.into_inner().expect("no poison");
+        assert!(
+            calls.iter().all(|&i| i < len),
+            "probe out of range in {calls:?}"
+        );
+        // sub-linear: at most log2(len) + 1 probes
+        assert!(
+            calls.len() <= (usize::BITS as usize).min(len.ilog2() as usize + 2),
+            "too many probes ({}) for len {len}",
+            calls.len()
+        );
+    }
 }

@@ -6,7 +6,7 @@
 #![allow(missing_docs)]
 
 use algo_search::oracle::naive_lower_bound;
-use algo_search::{exponential_search, lower_bound};
+use algo_search::{exponential_search, lower_bound, partition_point};
 use iai_callgrind::{black_box, library_benchmark, library_benchmark_group, main};
 
 /// Fixed sorted input (0, 1, 2, ... 1023), built by iterator chain: no RNG.
@@ -32,8 +32,15 @@ fn bench_exponential_search(xs: Vec<f64>) -> Option<usize> {
     exponential_search(black_box(&xs), 683.0)
 }
 
+#[library_benchmark]
+#[benches::fixed(1024, 1, 0)]
+fn bench_partition_point(len: usize) -> usize {
+    // virtual view: no slice materialized, the accessor is arithmetic
+    partition_point(black_box(len), |i| black_box(i) >= 683)
+}
+
 library_benchmark_group!(
     name = bench_search;
-    benchmarks = bench_lower_bound, bench_naive_lower_bound, bench_exponential_search
+    benchmarks = bench_lower_bound, bench_naive_lower_bound, bench_exponential_search, bench_partition_point
 );
 main!(library_benchmark_groups = bench_search);

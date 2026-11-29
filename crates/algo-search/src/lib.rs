@@ -1,9 +1,15 @@
-//! Branchless search primitives for sorted slices.
+//! Branchless search primitives for sorted slices and sorted accessors.
 //!
-//! Canonical leaf for ordered lookup over `f64` slices: the binary-search
-//! loop updates only counters with arithmetic (multiply-by-bool, add), so
-//! the CPU branch predictor never sees data-dependent outcomes. This crate
-//! is layering L1: no dependencies, `no_std`, no allocation.
+//! Canonical leaf for ordered lookup: the binary-search loop updates only
+//! counters with arithmetic (multiply-by-bool, add), so the CPU branch
+//! predictor never sees data-dependent outcomes. Two surfaces:
+//! the `f64`-slice bounds ([`lower_bound`], [`upper_bound`]) and the
+//! general accessor form [`partition_point`] for sequences that are
+//! sorted but not materialized as a slice (segment buffers, decoded
+//! streams, virtual views).
+//!
+//! This crate is a layering L0 leaf: no dependencies, `no_std`, no
+//! allocation.
 //!
 //! Hot path contract: no panics, no allocation, no syscalls, `no_std`.
 //! The naive reference lives in [`oracle`] and is kept forever for
@@ -18,6 +24,53 @@
 /// The forever-oracle for differential testing: naive linear scans,
 /// never optimized.
 pub mod oracle;
+
+/// First index `i` in `0..len` whose `pred(i)` is `false`, given that
+/// `pred` answers `true` for a prefix — the `partition_point` contract
+/// over a virtual sorted sequence, with the same predicate polarity as
+/// `slice::partition_point` (`true` at the start, `false` at the end;
+/// the result is the count of `true` answers).
+///
+/// Branchless: each iteration probes the midpoint of the remaining
+/// window and advances the base by `half * pred(probe)` — an arithmetic
+/// update with no data-dependent branch. `O(log n)` probes regardless
+/// of where the boundary lies.
+///
+/// Contract: `pred` is monotone over `0..len` (`true`, then `false`) and
+/// is only ever called with indices in `0..len`; `len == 0` returns `0`
+/// without calling `pred`. This is the accessor form of
+/// `slice::partition_point` — the canonical entry point when the sorted
+/// sequence is a segment buffer, a decoded stream, or any virtual view
+/// that cannot expose `&[T]`.
+///
+/// The `f64`-slice bounds specialize this loop (one branchless probe
+/// per step, target bound in registers); prefer them when the data is a
+/// plain `&[f64]`.
+#[must_use]
+pub fn partition_point<P>(len: usize, mut pred: P) -> usize
+where
+    P: FnMut(usize) -> bool,
+{
+    if len == 0 {
+        return 0;
+    }
+    // Invariant: the answer lies in [base, base + n] and base + n == len.
+    let mut base = 0usize;
+    let mut n = len;
+    while n > 1 {
+        let half = n / 2;
+        // base + half - 1 < len holds by the invariant; the probe is the
+        // last index of the upper half, so a `true` answer moves the
+        // boundary into that half and a `false` answer into the lower.
+        let advance = usize::from(pred(base + half - 1)) * half;
+        base += advance;
+        n -= half;
+    }
+    // n == 1 and base == len - 1: one arithmetic correction decides
+    // between the last two candidate positions.
+    base += usize::from(pred(base));
+    base
+}
 
 /// First index `idx` with `xs[idx] >= target` (the `lower_bound` contract).
 ///

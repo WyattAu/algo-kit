@@ -39,3 +39,15 @@ pub fn naive_upper_bound(xs: &[f64], target: f64) -> usize {
 pub fn naive_exact_search(xs: &[f64], target: f64) -> Option<usize> {
     xs.iter().position(|x| *x == target)
 }
+
+/// Linear-scan partition point over a virtual sequence, with the same
+/// predicate polarity as `slice::partition_point`: `pred` answers `true`
+/// for a prefix; the result is the count of `true` answers (`len` when
+/// all true, `0` when none or when `len == 0` — without calling `pred`).
+#[must_use]
+pub fn naive_partition_point<P>(len: usize, mut pred: P) -> usize
+where
+    P: FnMut(usize) -> bool,
+{
+    (0..len).find(|&i| !pred(i)).unwrap_or(len)
+}
