@@ -1,0 +1,25 @@
+[package]
+name = "algo-accum"
+description = "Compensated summation and online statistics: Kahan/Neumaier sums, Welford moments, EWMA"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+# no_std transcendentals (f64::ln is std-only); pure Rust, alloc-free
+libm = "0.2"
+
+[dev-dependencies]
+proptest.workspace = true
+iai-callgrind.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.notes]
+layer = "L1"
+hot-path = "no panics, no allocation, no syscalls"
+oracle = "src/oracle.rs is the forever-reference for differential testing"
