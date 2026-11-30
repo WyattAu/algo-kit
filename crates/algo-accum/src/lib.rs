@@ -40,18 +40,58 @@ pub fn kahan_sum(xs: impl IntoIterator<Item = f64>) -> f64 {
 /// differential property against [`oracle::naive_sum`].
 #[must_use]
 pub fn neumaier_sum(xs: impl IntoIterator<Item = f64>) -> f64 {
-    let mut sum = 0.0;
-    let mut c = 0.0;
+    let mut acc = Neumaier::new();
     for x in xs {
-        let t = sum + x;
-        if sum.abs() >= x.abs() {
-            c += (sum - t) + x;
-        } else {
-            c += (x - t) + sum;
-        }
-        sum = t;
+        acc.push(x);
     }
-    sum + c
+    acc.total()
+}
+
+/// Incremental Neumaier accumulator: same compensated semantics as
+/// [`neumaier_sum`], usable inside loops where the terms arrive one at a
+/// time (recursive filters, online statistics). This is the struct form
+/// of the estate's default accumulator; the free function is its fold.
+#[derive(Debug, Clone, Copy)]
+pub struct Neumaier {
+    /// Running (rounded) sum.
+    sum: f64,
+    /// Running compensation for lost low-order bits.
+    comp: f64,
+}
+
+impl Neumaier {
+    /// Empty accumulator (`total() == 0.0`).
+    #[must_use]
+    pub const fn new() -> Self {
+        Self {
+            sum: 0.0,
+            comp: 0.0,
+        }
+    }
+
+    /// Add one term.
+    pub fn push(&mut self, x: f64) {
+        let t = self.sum + x;
+        if self.sum.abs() >= x.abs() {
+            self.comp += (self.sum - t) + x;
+        } else {
+            self.comp += (x - t) + self.sum;
+        }
+        self.sum = t;
+    }
+
+    /// The compensated total (`sum + comp`). The accumulator stays
+    /// usable afterwards; further `push` calls extend it.
+    #[must_use]
+    pub fn total(&self) -> f64 {
+        self.sum + self.comp
+    }
+}
+
+impl Default for Neumaier {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 /// Online mean and variance (Welford 1962).

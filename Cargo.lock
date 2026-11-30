@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "algo-accum"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "iai-callgrind",
  "libm",
@@ -13,7 +13,7 @@ dependencies = [
 
 [[package]]
 name = "algo-rng"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "iai-callgrind",
  "proptest",
@@ -21,7 +21,7 @@ dependencies = [
 
 [[package]]
 name = "algo-search"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "iai-callgrind",
  "proptest",

@@ -8,7 +8,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use algo_accum::oracle::{naive_moments, naive_sum};
-use algo_accum::{kahan_sum, neumaier_sum, Ewma, Welford};
+use algo_accum::{kahan_sum, neumaier_sum, Ewma, Neumaier, Welford};
 use proptest::prelude::*;
 
 /// Integer-valued f64s whose exact sum fits f64 mantissa: no rounding in
@@ -95,4 +95,55 @@ proptest! {
         let expect_some = alpha > 0.0 && alpha < 1.0;
         prop_assert_eq!(Ewma::new(alpha).is_some(), expect_some);
     }
+}
+
+/// The incremental `Neumaier` struct agrees with the free fold bit-for-bit
+/// on the same term sequence (they are one accumulator, two shapes).
+#[test]
+fn neumaier_struct_matches_fold() {
+    for n in [0usize, 1, 7, 100, 1000] {
+        let xs: Vec<f64> = (0..n).map(|i| (i as f64 + 1.0).recip()).collect();
+        let folded = neumaier_sum(xs.iter().copied());
+        let mut acc = Neumaier::new();
+        for x in &xs {
+            acc.push(*x);
+        }
+        assert_eq!(folded, acc.total(), "n={n}");
+    }
+}
+
+/// The adversarial magnitude pattern from the survey (huge + tiny
+/// alternating, the GARCH/Pearson shape): the struct form dominates naive.
+#[test]
+fn neumaier_struct_dominates_naive_on_mixed_magnitudes() {
+    let xs: Vec<f64> = (0..1024)
+        .map(|i| {
+            if i % 2 == 0 {
+                1e12 + f64::from(i as u16)
+            } else {
+                1e-3 * f64::from((i % 7) as u16 + 1)
+            }
+        })
+        .collect();
+    let exact_scaled: i128 = (0..1024_i128)
+        .map(|i| {
+            if i % 2 == 0 {
+                (1_000_000_000_000_i128 + i) * 1000
+            } else {
+                (i % 7 + 1).abs()
+            }
+        })
+        .sum();
+    let exact = exact_scaled as f64 / 1000.0;
+    let mut acc = Neumaier::new();
+    for x in &xs {
+        acc.push(*x);
+    }
+    let naive = naive_sum(xs.iter().copied());
+    assert!(
+        (acc.total() - exact).abs() < (naive - exact).abs(),
+        "struct {} vs naive {} vs exact {exact}",
+        acc.total(),
+        naive
+    );
 }
