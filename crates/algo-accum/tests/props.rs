@@ -108,7 +108,10 @@ fn neumaier_struct_matches_fold() {
         for x in &xs {
             acc.push(*x);
         }
-        assert_eq!(folded, acc.total(), "n={n}");
+        // bit-for-bit equality is the property: one algorithm, two shapes
+        #[allow(clippy::float_cmp)] // exactness IS the contract here
+        let same = folded == acc.total();
+        assert!(same, "n={n}");
     }
 }
 

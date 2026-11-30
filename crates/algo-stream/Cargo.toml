@@ -1,0 +1,25 @@
+[package]
+name = "algo-stream"
+description = "Nearest-rank percentile selection over sorted slices: integer-exact and float-q contracts, hostile-buffer posture, no_std"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+# no_std f64 ceil (core has no float math; the kit pattern, as algo-accum)
+libm = "0.2"
+
+[dev-dependencies]
+proptest.workspace = true
+iai-callgrind.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.layers]
+tier = "L0" # zero estate deps: leaf position, per the A0 survey
+
+[package.metadata.notes]
+hot-path = "no panics, no allocation, no syscalls, no_std"
