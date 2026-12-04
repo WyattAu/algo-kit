@@ -46,8 +46,8 @@ fn compensated_sums_are_exact_on_integer_addends() {
     let r1: i8 = kani::any();
     let r2: i8 = kani::any();
     let raws = [r1, r2, 0i8, 0]; // 4-term shape, first two terms symbolic
-    // (three symbolic terms exceed the minutes-scale budget on the
-    // loaded workstation — bound recorded in REQUIREMENTS.md)
+                                 // (three symbolic terms exceed the minutes-scale budget on the
+                                 // loaded workstation — bound recorded in REQUIREMENTS.md)
     let mut exact: i64 = 0;
     for raw in &raws {
         exact += i64::from(*raw);
@@ -107,12 +107,20 @@ fn poison_guards_and_option_surfaces() {
     w.push(x);
     if x.is_finite() {
         assert_eq!(w.n(), 1, "a finite push counts exactly once");
-        assert_eq!(w.mean(), x, "the first push must initialize the mean exactly");
+        assert_eq!(
+            w.mean(),
+            x,
+            "the first push must initialize the mean exactly"
+        );
         assert!(
             w.sample_variance().is_none(),
             "sample variance still refuses at one sample"
         );
-        assert_eq!(w.population_variance(), Some(0.0), "one sample: zero spread");
+        assert_eq!(
+            w.population_variance(),
+            Some(0.0),
+            "one sample: zero spread"
+        );
     } else {
         assert_eq!(w.n(), 0, "a poisoned push must be a no-op");
         assert_eq!(w.mean(), 0.0, "a poisoned push must not touch the mean");
@@ -161,8 +169,8 @@ fn welford_matches_two_pass_oracle_on_unit_inputs() {
     let r1: i8 = kani::any();
     let r2: i8 = kani::any();
     let raws = [r1, r2, 0i8]; // 3-term shape, first two terms symbolic
-    // /128.0: dyadic and exact, |x| <= 1 (unit magnitude); direct
-    // literal keeps the helper loop out of the formula
+                              // /128.0: dyadic and exact, |x| <= 1 (unit magnitude); direct
+                              // literal keeps the helper loop out of the formula
     let xs = [
         f64::from(raws[0]) / 128.0,
         f64::from(raws[1]) / 128.0,

@@ -25,9 +25,9 @@
 //!   of the same sorted slice (symbolic sorted slices, ≤ 16 elements).
 #![allow(dead_code)]
 
-use crate::oracle::naive_nearest_rank_index;
 use crate::nearest_rank_fraction;
 use crate::nearest_rank_index;
+use crate::oracle::naive_nearest_rank_index;
 use core::cmp::Ordering;
 
 /// P1: the integer rank math agrees with the linear-scan oracle —
