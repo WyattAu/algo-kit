@@ -15,6 +15,9 @@
 /// reference forms, never optimized.
 pub mod oracle;
 
+#[cfg(kani)]
+mod verify;
+
 /// Kahan (1965) compensated summation.
 ///
 /// Tracks a running compensation term so low-order bits of small addends
