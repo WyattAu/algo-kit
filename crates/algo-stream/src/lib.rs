@@ -29,6 +29,9 @@
 /// this module; do not delete it.
 pub mod oracle;
 
+#[cfg(kani)]
+mod verify;
+
 /// 0-based index of the nearest-rank percentile in a sorted slice of
 /// length `n`: rank `ceil(n · num / den)` clamped to `[1, n]`, minus one.
 ///
