@@ -25,6 +25,9 @@
 /// never optimized.
 pub mod oracle;
 
+#[cfg(kani)]
+mod verify;
+
 /// First index `i` in `0..len` whose `pred(i)` is `false`, given that
 /// `pred` answers `true` for a prefix — the `partition_point` contract
 /// over a virtual sorted sequence, with the same predicate polarity as
