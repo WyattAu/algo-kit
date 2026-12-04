@@ -16,6 +16,9 @@
 /// from the primary sources, never optimized.
 pub mod oracle;
 
+#[cfg(kani)]
+mod verify;
+
 /// `SplitMix64` (Steele, Lea, Flood 2014, "Fast Splittable Pseudorandom
 /// Number Generators", Table 8 line 3).
 ///
