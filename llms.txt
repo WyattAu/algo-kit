@@ -1,0 +1,17 @@
+# algo-kit
+
+> Compensated summation and online statistics: Kahan/Neumaier sums, Welford moments, EWMA. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [algo-accum](https://docs.rs/algo-accum): v0.2.1, Compensated summation and online statistics: Kahan/Neumaier sums, Welford moments, EWMA
+- [algo-search](https://docs.rs/algo-search): v0.2.0, Branchless search primitives for sorted slices
+- [algo-rng](https://docs.rs/algo-rng): v0.2.0, Deterministic PRNGs: SplitMix64, Xorshift128+, PCG32
+- [algo-stream](https://docs.rs/algo-stream): v0.2.1, Nearest-rank percentile selection over sorted slices: integer-exact and float-q contracts, hostile-buffer posture, no_std
+
+## Docs
+
+- [algo-kit site](https://algo-kit.wyattau.com/)
+- [Source](https://github.com/WyattAu/algo-kit)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
