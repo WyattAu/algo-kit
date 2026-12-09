@@ -7,7 +7,8 @@
 
 use algo_search::oracle::naive_lower_bound;
 use algo_search::{exponential_search, lower_bound, partition_point};
-use iai_callgrind::{black_box, library_benchmark, library_benchmark_group, main};
+use iai_callgrind::{library_benchmark, library_benchmark_group, main};
+use std::hint::black_box;
 
 /// Fixed sorted input (0, 1, 2, ... 1023), built by iterator chain: no RNG.
 fn sorted_input() -> Vec<f64> {

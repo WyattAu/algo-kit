@@ -6,7 +6,8 @@
 #![allow(missing_docs)]
 
 use algo_rng::{Pcg32, SplitMix64, Xorshift128Plus};
-use iai_callgrind::{black_box, library_benchmark, library_benchmark_group, main};
+use iai_callgrind::{library_benchmark, library_benchmark_group, main};
+use std::hint::black_box;
 
 #[library_benchmark]
 fn bench_splitmix64() -> u64 {

@@ -6,7 +6,8 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use algo_stream::{nearest_rank, nearest_rank_index};
-use iai_callgrind::{black_box, library_benchmark, library_benchmark_group, main};
+use iai_callgrind::{library_benchmark, library_benchmark_group, main};
+use std::hint::black_box;
 
 /// Fixed sorted input (1..=4096), built by iterator chain: no RNG.
 fn sorted_input() -> Vec<u64> {

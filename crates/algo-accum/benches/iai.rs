@@ -7,7 +7,8 @@
 
 use algo_accum::oracle::naive_sum;
 use algo_accum::{kahan_sum, neumaier_sum, Welford};
-use iai_callgrind::{black_box, library_benchmark, library_benchmark_group, main};
+use iai_callgrind::{library_benchmark, library_benchmark_group, main};
+use std::hint::black_box;
 
 /// Alternating huge/small magnitudes: the case where naive summation loses
 /// low-order bits and compensation earns its keep. Deterministic, no RNG.

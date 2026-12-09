@@ -15,6 +15,10 @@ libm = "0.2"
 proptest.workspace = true
 iai-callgrind.workspace = true
 
+[[bench]]
+name = "iai"
+harness = false
+
 [lints]
 workspace = true
 
