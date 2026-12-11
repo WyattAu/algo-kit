@@ -40,3 +40,13 @@ division plus a clamp; the model checker exhausted the interesting
 fraction space, and a Lean statement would restate `div_ceil`. Claim
 it only if a cross-crate theorem needs the rank function's
 monotonicity compositionally (e.g. percentile-band routing proofs).
+
+## Measurement tier
+
+| Crate | Tier | Why | MS items N/A |
+|---|---|---|---|
+| algo-stream | T2 | Nearest-rank percentile math; consumers own the latency budgets | MS-6 (no service or deployment to attach percentile budgets to), MS-7 (not distributed as a binary), MS-12 (no telemetry or sampling estimators) |
+
+All items not listed N/A apply at the T2 column of the measurement
+standard (MS-1 is this declaration; gating where the column marks G,
+advisory where it marks A).

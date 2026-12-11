@@ -38,3 +38,13 @@ would only pay off for stream-disjointness theorems over PCG stream
 ids (the doc's "distinct streams are uncorrelated" is statistical, not
 a bit-level claim, and is deliberately not stated as a proof
 obligation here).
+
+## Measurement tier
+
+| Crate | Tier | Why | MS items N/A |
+|---|---|---|---|
+| algo-rng | T2 | Deterministic PRNG leaf; correctness and distribution claims, no runtime service | MS-6 (no service or deployment to attach percentile budgets to), MS-7 (not distributed as a binary), MS-12 (no telemetry or sampling estimators) |
+
+All items not listed N/A apply at the T2 column of the measurement
+standard (MS-1 is this declaration; gating where the column marks G,
+advisory where it marks A).
