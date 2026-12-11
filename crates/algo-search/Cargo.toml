@@ -12,6 +12,7 @@ repository.workspace = true
 # intentionally none: no_std, no alloc, pure arithmetic and comparisons
 
 [dev-dependencies]
+alloc-kit = "=0.1.0"
 proptest.workspace = true
 iai-callgrind.workspace = true
 
