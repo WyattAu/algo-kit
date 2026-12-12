@@ -205,7 +205,7 @@ version = "1.0.229"
 criteria = "safe-to-run"
 
 [[exemptions.serde_core]]
-version = "1.0.229"
+version = "1.0.230"
 criteria = "safe-to-run"
 
 [[exemptions.serde_derive]]
