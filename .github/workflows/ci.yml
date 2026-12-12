@@ -25,7 +25,7 @@ jobs:
       tier: a
       all-features: true
       miri: true
-      iai: true
+      iai: false  # repo-local bench job below pins the runner exactly
       machete: true
       coverage-test-threads: "4"
   # Model-checking gate (A3): enforces the #[cfg(kani)] harnesses verified
@@ -54,3 +54,21 @@ jobs:
           kani-version: "0.67.0"
           command: "cargo-kani"
           args: "--workspace --all-features"
+
+  # iai counters with an EXACT runner pin: the shared job installs the latest
+  # runner, which refuses to pair with the locked library (0.16.1).
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      - name: install valgrind
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq valgrind
+      - name: install iai-callgrind-runner (exact)
+        run: cargo install --locked --version 0.16.2 iai-callgrind-runner
+      - name: iai counters
+        run: cargo bench

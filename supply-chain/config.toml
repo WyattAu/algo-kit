@@ -4,6 +4,10 @@
 [cargo-vet]
 version = "0.10"
 
+[[exemptions.alloc-kit]]
+version = "0.1.0"
+criteria = "safe-to-run"
+
 [[exemptions.autocfg]]
 version = "1.5.1"
 criteria = "safe-to-run"
@@ -205,7 +209,7 @@ version = "1.0.229"
 criteria = "safe-to-run"
 
 [[exemptions.serde_derive]]
-version = "1.0.229"
+version = "1.0.230"
 criteria = "safe-to-run"
 
 [[exemptions.serde_json]]
