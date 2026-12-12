@@ -14,6 +14,7 @@ copies, 6 hand-rolled PRNGs, 4 binary search rewrites: see
 | `algo-accum` | Compensated summation (Kahan/Neumaier), Welford moments, EWMA |
 | `algo-search` | Branchless search on sorted slices: lower/upper bound, exponential |
 | `algo-rng` | Deterministic PRNGs: SplitMix64, Xorshift128+, PCG32 |
+| `algo-stream` | Streaming statistics: nearest-rank percentiles, rolling-window mean/variance/min/max/median |
 
 ## Method (short version)
 

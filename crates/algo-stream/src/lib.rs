@@ -21,16 +21,30 @@
 //! Hot path contract: no panics, no allocation, no syscalls, `no_std`.
 //! The naive reference lives in [`oracle`] and is kept forever for
 //! differential testing.
+//!
+//! The crate also owns the rolling-window estimators ([`rolling`]:
+//! [`RollingMean`], [`RollingVar`], [`RollingMinMax`], [`RollingMedian`],
+//! and the re-exported [`Ewma`]) that domain crates would otherwise
+//! recompute naively per bar. They are `no_std` + `alloc` (one ring buffer
+//! allocated at construction); the percentile hot path above stays
+//! allocation-free.
 
 #![no_std]
+
+extern crate alloc;
 
 /// The forever-oracle for differential testing: linear-scan reference
 /// forms with independent arithmetic, never optimized. Do not optimize
 /// this module; do not delete it.
 pub mod oracle;
 
+/// Rolling-window estimators: O(1) amortized per sample (median O(log n)).
+pub mod rolling;
+
 #[cfg(kani)]
 mod verify;
+
+pub use rolling::{Ewma, RollingMean, RollingMedian, RollingMinMax, RollingVar};
 
 /// 0-based index of the nearest-rank percentile in a sorted slice of
 /// length `n`: rank `ceil(n · num / den)` clamped to `[1, n]`, minus one.

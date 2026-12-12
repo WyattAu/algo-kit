@@ -23,6 +23,7 @@
 //!   NaN, q outside [0, 1], or an empty slice — full symbolic q domain.
 //! - P3 monotonicity: larger q never selects a smaller-ranked element
 //!   of the same sorted slice (symbolic sorted slices, ≤ 16 elements).
+//! - P4 ring FIFO: the wrapping ring agrees with a shift-based model.
 #![allow(dead_code)]
 
 use crate::nearest_rank_fraction;
@@ -110,5 +111,70 @@ fn nearest_rank_fraction_is_monotone_in_q() {
             v1.total_cmp(v2) != Ordering::Greater,
             "larger q must never select a smaller-ranked element"
         );
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Rolling-window estimators (Q2-2): the ring-index math at the wrap
+// boundary. The ring is the only modular arithmetic in the crate; a FIFO
+// model that shifts instead of wrapping is the independent reference.
+// ---------------------------------------------------------------------------
+
+use crate::rolling::Ring;
+
+/// Ring capacity used by the rolling harnesses: small enough to exhaust
+/// the wrap state space, large enough that the boundary is reached.
+const RING_CAP: usize = 3;
+
+/// P4: the wrapping ring is a FIFO across the wrap boundary. A symbolic
+/// interleaving of pushes (i8-valued f64s, exactly representable) and pops
+/// against a shift-based model with no modular arithmetic: evicted values,
+/// popped values, length, and full contents agree after every operation.
+#[kani::proof]
+#[kani::unwind(12)]
+fn ring_is_fifo_across_the_wrap() {
+    let mut ring = Ring::with_capacity(RING_CAP);
+    let mut model = [0.0f64; RING_CAP];
+    let mut model_len = 0usize;
+    for _ in 0..6 {
+        let is_push: bool = kani::any();
+        if is_push {
+            let x = f64::from(kani::any::<i8>());
+            let evicted = ring.push(x);
+            let model_evicted = if model_len == RING_CAP {
+                let oldest = model[0];
+                for i in 1..RING_CAP {
+                    model[i - 1] = model[i];
+                }
+                model[RING_CAP - 1] = x;
+                Some(oldest)
+            } else {
+                model[model_len] = x;
+                model_len += 1;
+                None
+            };
+            assert_eq!(evicted, model_evicted, "eviction order is FIFO");
+        } else {
+            let popped = ring.pop();
+            let model_popped = if model_len == 0 {
+                None
+            } else {
+                let oldest = model[0];
+                for i in 1..model_len {
+                    model[i - 1] = model[i];
+                }
+                model_len -= 1;
+                Some(oldest)
+            };
+            assert_eq!(popped, model_popped, "pop order is FIFO");
+        }
+        assert_eq!(ring.len(), model_len, "length tracks the model");
+        assert_eq!(
+            ring.oldest(),
+            if model_len == 0 { None } else { Some(model[0]) }
+        );
+        for (k, value) in ring.iter().enumerate() {
+            assert_eq!(value, model[k], "contents oldest -> newest");
+        }
     }
 }

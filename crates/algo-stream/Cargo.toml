@@ -1,7 +1,8 @@
 [package]
 name = "algo-stream"
-description = "Nearest-rank percentile selection over sorted slices: integer-exact and float-q contracts, hostile-buffer posture, no_std"
-version.workspace = true
+description = "Streaming statistics: nearest-rank percentile selection over sorted slices (integer-exact and float-q contracts, hostile-buffer posture) plus rolling-window estimators (mean, variance, min/max, median, EWMA), no_std"
+# 0.3.0: minor bump for the additive rolling-window estimators (rolling module).
+version = "0.3.0"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -10,6 +11,9 @@ authors.workspace = true
 [dependencies]
 # no_std f64 ceil (core has no float math; the kit pattern, as algo-accum)
 libm = "0.2"
+# estate leaf primitive: compensated (Neumaier) running sums for the rolling
+# estimators, and the canonical online EWMA re-exported by `rolling`.
+algo-accum = { version = "0.2.1", path = "../algo-accum" }
 
 [dev-dependencies]
 proptest.workspace = true
@@ -23,7 +27,7 @@ harness = false
 workspace = true
 
 [package.metadata.layers]
-tier = "L0" # zero estate deps: leaf position, per the A0 survey
+tier = "L1" # one estate dep: algo-accum (L0 leaf); still a leaf, no upward edges
 
 [package.metadata.notes]
-hot-path = "no panics, no allocation, no syscalls, no_std"
+hot-path = "no panics, no syscalls, no_std; percentile math is allocation-free, rolling windows allocate one ring at construction"
