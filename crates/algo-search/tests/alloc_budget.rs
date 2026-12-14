@@ -5,6 +5,9 @@
 //!
 //! The counting allocator is probe-only: the library stays unsafe-free.
 
+// wasmtime is run without a preopened dir and the budget file is read from
+// disk (io-lanes 2026-12-13): native-only.
+#![cfg(not(target_family = "wasm"))]
 #![allow(unsafe_code)] // probe-only counting allocator; the library stays unsafe-free
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 

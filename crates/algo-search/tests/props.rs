@@ -13,11 +13,16 @@ use algo_search::oracle::{
     naive_exact_search, naive_lower_bound, naive_partition_point, naive_upper_bound,
 };
 use algo_search::{exponential_search, lower_bound, partition_point, upper_bound};
+
+// proptest does not build for wasm (io-lanes 2026-12-13): the property block
+// is native-only; the deterministic tests below still run under wasmtime.
+#[cfg(not(target_family = "wasm"))]
 use proptest::prelude::*;
 
 /// Finite floats sorted in the test after generation; targets below keep
 /// full `any::<f64>()` coverage (including NaN/inf) for exact differential
 /// agreement, since both sides share comparison semantics.
+#[cfg(not(target_family = "wasm"))]
 fn sorted_floats(len: usize) -> impl Strategy<Value = Vec<f64>> {
     proptest::collection::vec(any::<f64>(), len).prop_map(|mut xs| {
         xs.retain(|x| x.is_finite());
@@ -53,6 +58,7 @@ fn check_all_targets(xs: &[f64]) {
     }
 }
 
+#[cfg(not(target_family = "wasm"))]
 proptest! {
     #![proptest_config(ProptestConfig::with_cases(256))]
 

@@ -9,14 +9,20 @@
 
 use algo_accum::oracle::{naive_moments, naive_sum};
 use algo_accum::{kahan_sum, neumaier_sum, Ewma, Neumaier, Welford};
+
+// proptest does not build for wasm (io-lanes 2026-12-13): the property block
+// is native-only; the deterministic tests below still run under wasmtime.
+#[cfg(not(target_family = "wasm"))]
 use proptest::prelude::*;
 
 /// Integer-valued f64s whose exact sum fits f64 mantissa: no rounding in
 /// the reference, so accuracy comparisons are against ground truth.
+#[cfg(not(target_family = "wasm"))]
 fn int_floats(len: usize) -> impl Strategy<Value = Vec<f64>> {
     proptest::collection::vec((-1_000_000_i64..=1_000_000).prop_map(|x| x as f64), len)
 }
 
+#[cfg(not(target_family = "wasm"))]
 proptest! {
     #![proptest_config(ProptestConfig::with_cases(256))]
 
