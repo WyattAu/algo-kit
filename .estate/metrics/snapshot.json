@@ -1,0 +1,200 @@
+{
+  "data": {
+    "collected_at": "2026-12-26T13:03:59Z",
+    "commit": "b7d1cf3",
+    "families": {
+      "cargo": {
+        "data": {
+          "crate": "algo-kit",
+          "error": "crates.io: https://crates.io/api/v1/crates/algo-kit: status code 404",
+          "source": "https://crates.io/crates/algo-kit",
+          "status": "error",
+          "version_local": "0.2.1",
+          "workspace_crates": 4
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.cargo",
+        "updated_at": "2026-12-26T13:03:55Z",
+        "ver": 1
+      },
+      "ci": {
+        "data": {
+          "last_failure": {
+            "at": "2026-12-12T21:32:12Z",
+            "workflow": "CI"
+          },
+          "pass_rate": 0.529,
+          "repo": "WyattAu/algo-kit",
+          "runs_completed": 34,
+          "runs_success": 18,
+          "source": "https://github.com/WyattAu/algo-kit/actions",
+          "status": "ok",
+          "window_days": 30
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.ci",
+        "updated_at": "2026-12-26T13:03:57Z",
+        "ver": 1
+      },
+      "code": {
+        "data": {
+          "edition": "2021",
+          "features": 0,
+          "files": 23,
+          "lines": 3456,
+          "msrv": "1.85",
+          "source": "source scan + Cargo.toml",
+          "status": "ok",
+          "unsafe_blocks": 6,
+          "unwrap_expect": 53
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.code",
+        "updated_at": "2026-12-26T13:03:58Z",
+        "ver": 1
+      },
+      "competitors": {
+        "data": {
+          "rows": [
+            {
+              "crate": "algo-kit",
+              "direct_deps": 0,
+              "error": "https://crates.io/api/v1/crates/algo-kit: https://crates.io/api/v1/crates/algo-kit: status code 404",
+              "github": "WyattAu/algo-kit",
+              "license": null,
+              "no_std_support": false,
+              "open_issues": 0,
+              "stars": 0,
+              "wasm_support": false
+            }
+          ],
+          "set": [],
+          "source": "crates.io API + GitHub API + raw manifests",
+          "status": "ok"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.competitors",
+        "updated_at": "2026-12-26T13:03:59Z",
+        "ver": 1
+      },
+      "docs": {
+        "data": {
+          "by_kind": {},
+          "by_status": {},
+          "registered": 0,
+          "source": "front matter scan (doc-format v1)",
+          "status": "ok",
+          "unregistered": 8
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.docs",
+        "updated_at": "2026-12-26T13:03:59Z",
+        "ver": 1
+      },
+      "git": {
+        "data": {
+          "commits_90d": 29,
+          "contributors": 1,
+          "last_commit_age_days": 12,
+          "source": "git log/shortlog/tag",
+          "status": "ok",
+          "tags": 0
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.git",
+        "updated_at": "2026-12-26T13:03:59Z",
+        "ver": 1
+      },
+      "graph": {
+        "data": {
+          "deps_direct": 2,
+          "duplicate_crates": 1,
+          "duplicates": [
+            {
+              "crate": "syn",
+              "versions": 2
+            }
+          ],
+          "lock_packages": 70,
+          "source": "Cargo.lock",
+          "status": "ok"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.graph",
+        "updated_at": "2026-12-26T13:03:59Z",
+        "ver": 1
+      },
+      "platform": {
+        "data": {
+          "async_runtime": "sync",
+          "ci_os_runners": 2,
+          "crate_type": [
+            "lib"
+          ],
+          "edition": "2021",
+          "msrv": "1.85",
+          "no_std": false,
+          "source": "Cargo.toml + source scan + CI config",
+          "status": "ok",
+          "wasm_ci_tested": false
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.platform",
+        "updated_at": "2026-12-26T13:03:58Z",
+        "ver": 1
+      },
+      "security": {
+        "data": {
+          "advisories": [],
+          "advisories_open": 0,
+          "source": "cargo audit (algo-kit)",
+          "status": "ok"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.security",
+        "updated_at": "2026-12-26T13:03:58Z",
+        "ver": 1
+      },
+      "size": {
+        "data": {
+          "dir": "/home/wyatt/dev/src/github.com/WyattAu/algo-kit/target/release",
+          "status": "not-built"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.size",
+        "updated_at": "2026-12-26T13:03:59Z",
+        "ver": 1
+      }
+    },
+    "history": {},
+    "metrics": [
+      {
+        "label": "measured",
+        "name": "ci.pass_rate.30d",
+        "source": "https://github.com/WyattAu/algo-kit/actions",
+        "unit": "ratio",
+        "value": 0.529
+      },
+      {
+        "label": "measured",
+        "name": "ci.runs_completed.30d",
+        "source": "https://github.com/WyattAu/algo-kit/actions",
+        "unit": "count",
+        "value": 34
+      },
+      {
+        "label": "measured",
+        "name": "security.advisories.open",
+        "source": "cargo audit",
+        "unit": "count",
+        "value": 0
+      }
+    ],
+    "repo": "algo-kit",
+    "repo_slug": "WyattAu/algo-kit"
+  },
+  "fmt": "estate.data",
+  "kind": "estate.metrics.snapshot",
+  "updated_at": "2026-12-26T13:03:59Z",
+  "ver": 1
+}
