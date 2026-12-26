@@ -13,8 +13,8 @@ copies, 6 hand-rolled PRNGs, 4 binary search rewrites: see
 <td valign="top">
 <table>
 <tr><th>metric</th><th>value</th><th>Δ</th></tr>
-<tr><td>ci.pass_rate.30d</td><td>52.9 %</td><td></td></tr>
-<tr><td>ci.runs_completed.30d</td><td>34</td><td></td></tr>
+<tr><td>ci.pass_rate.30d</td><td>51.4 %</td><td></td></tr>
+<tr><td>ci.runs_completed.30d</td><td>35</td><td></td></tr>
 <tr><td>security.advisories.open</td><td>0</td><td></td></tr>
 </table>
 </td>
