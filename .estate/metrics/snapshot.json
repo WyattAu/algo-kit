@@ -1,7 +1,7 @@
 {
   "data": {
-    "collected_at": "2026-12-28T05:01:42Z",
-    "commit": "83d1099",
+    "collected_at": "2026-12-29T05:01:36Z",
+    "commit": "701ebf4",
     "families": {
       "bench": {
         "data": {
@@ -11,7 +11,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.bench",
-        "updated_at": "2026-12-28T05:01:41Z",
+        "updated_at": "2026-12-29T05:01:34Z",
         "ver": 1
       },
       "cargo": {
@@ -25,18 +25,18 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-28T05:01:37Z",
+        "updated_at": "2026-12-29T05:01:30Z",
         "ver": 1
       },
       "ci": {
         "data": {
           "last_failure": {
-            "at": "2026-12-26T20:14:36Z",
+            "at": "2026-12-28T09:11:50Z",
             "workflow": "CI"
           },
-          "pass_rate": 0.5,
+          "pass_rate": 0.486,
           "repo": "WyattAu/algo-kit",
-          "runs_completed": 36,
+          "runs_completed": 37,
           "runs_success": 18,
           "source": "https://github.com/WyattAu/algo-kit/actions",
           "status": "ok",
@@ -44,7 +44,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-28T05:01:39Z",
+        "updated_at": "2026-12-29T05:01:32Z",
         "ver": 1
       },
       "code": {
@@ -61,7 +61,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-28T05:01:39Z",
+        "updated_at": "2026-12-29T05:01:33Z",
         "ver": 1
       },
       "competitors": {
@@ -85,7 +85,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.competitors",
-        "updated_at": "2026-12-28T05:01:41Z",
+        "updated_at": "2026-12-29T05:01:34Z",
         "ver": 1
       },
       "docs": {
@@ -99,12 +99,12 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-28T05:01:41Z",
+        "updated_at": "2026-12-29T05:01:34Z",
         "ver": 1
       },
       "git": {
         "data": {
-          "commits_90d": 32,
+          "commits_90d": 33,
           "contributors": 1,
           "last_commit_age_days": 0,
           "source": "git log/shortlog/tag",
@@ -113,7 +113,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-28T05:01:41Z",
+        "updated_at": "2026-12-29T05:01:34Z",
         "ver": 1
       },
       "graph": {
@@ -132,7 +132,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-28T05:01:41Z",
+        "updated_at": "2026-12-29T05:01:34Z",
         "ver": 1
       },
       "platform": {
@@ -151,7 +151,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-28T05:01:39Z",
+        "updated_at": "2026-12-29T05:01:33Z",
         "ver": 1
       },
       "progress": {
@@ -167,7 +167,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.progress",
-        "updated_at": "2026-12-28T05:01:42Z",
+        "updated_at": "2026-12-29T05:01:35Z",
         "ver": 1
       },
       "secrets": {
@@ -179,7 +179,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.secrets",
-        "updated_at": "2026-12-28T05:01:42Z",
+        "updated_at": "2026-12-29T05:01:35Z",
         "ver": 1
       },
       "security": {
@@ -191,7 +191,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.security",
-        "updated_at": "2026-12-28T05:01:39Z",
+        "updated_at": "2026-12-29T05:01:33Z",
         "ver": 1
       },
       "size": {
@@ -201,7 +201,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-28T05:01:41Z",
+        "updated_at": "2026-12-29T05:01:34Z",
         "ver": 1
       }
     },
@@ -218,6 +218,10 @@
         {
           "ts": "2026-12-27T05:02:44Z",
           "value": 0.5
+        },
+        {
+          "ts": "2026-12-28T05:01:42Z",
+          "value": 0.5
         }
       ],
       "ci.runs_completed.30d": [
@@ -231,6 +235,10 @@
         },
         {
           "ts": "2026-12-27T05:02:44Z",
+          "value": 36.0
+        },
+        {
+          "ts": "2026-12-28T05:01:42Z",
           "value": 36.0
         }
       ],
@@ -246,6 +254,10 @@
         {
           "ts": "2026-12-27T05:02:44Z",
           "value": 0.0
+        },
+        {
+          "ts": "2026-12-28T05:01:42Z",
+          "value": 0.0
         }
       ]
     },
@@ -255,14 +267,14 @@
         "name": "ci.pass_rate.30d",
         "source": "https://github.com/WyattAu/algo-kit/actions",
         "unit": "ratio",
-        "value": 0.5
+        "value": 0.486
       },
       {
         "label": "measured",
         "name": "ci.runs_completed.30d",
         "source": "https://github.com/WyattAu/algo-kit/actions",
         "unit": "count",
-        "value": 36
+        "value": 37
       },
       {
         "label": "measured",
@@ -361,6 +373,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-28T05:01:42Z",
+  "updated_at": "2026-12-29T05:01:36Z",
   "ver": 1
 }
